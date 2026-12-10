@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermes Desktop · keyboard cheat sheet</title>
+<!-- Searchable Hermes Desktop cheat sheet with CLI and gateway equivalents.
+     Desktop chords: hermes-agent apps/desktop/src/lib/keybinds/actions.ts (commit 2e0157dd93, 2026-12-08), labels src/i18n/en.ts.
+     CLI/TUI keys: website/docs/user-guide/cli.md + tui.md. Slash scopes: hermes_cli/commands.py (cli_only / gateway_only).
+     Defaults shown are the native Desktop app; a browser tab swaps some chords to Alt (see note). -->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg:#0b0f14; --frame:#0d1117; --panel:#0f141b; --line:#2a323c; --text:#c9d1d9; --dim:#7d8590; --white:#e6edf3;
+          --g:#3ee6a0; --c:#4cc9f0; --a:#f5b31b; --r:#ff4d5e; --v:#b48cff; --b:#58a6ff; }
+  body { background: var(--bg); color: var(--text); font: 15px/1.5 "JetBrains Mono", ui-monospace, "DejaVu Sans Mono", monospace; padding: 18px; }
+  .frame { max-width: 1500px; margin: 0 auto; border: 1px solid var(--line); border-radius: 8px; background: var(--frame); }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 10px 18px; border-bottom: 1px solid #1c232c; font-size: 17px; }
+  .brand { color: var(--g); font-weight: 700; padding-right: 14px; border-right: 1px solid var(--line); }
+  .tag { color: var(--white); }
+  .ctl { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+  input[type=search] { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; color: var(--white); font: inherit; font-size: 14px; padding: 4px 10px; width: 260px; outline: none; }
+  input[type=search]:focus { border-color: var(--g); }
+  .tabs { display: flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .tabs button { background: none; border: 0; color: var(--dim); font: inherit; font-size: 14px; padding: 4px 10px; cursor: pointer; }
+  .tabs button.on { background: var(--g); color: var(--bg); font-weight: 700; }
+  .legend { padding: 8px 18px 0; color: var(--dim); font-size: 13px; }
+  .legend b { font-weight: 400; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(640px, 1fr)); gap: 26px 14px; padding: 26px 14px 18px; }
+  .p { position: relative; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); padding: 16px 12px 10px; }
+  .p.hide { display: none; }
+  .p > .t { position: absolute; top: -12px; left: 12px; background: var(--frame); padding: 0 7px; font-weight: 700; letter-spacing: .5px; }
+  table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+  col.a { width: 38%; } col.d { width: 25%; } col.c { width: 22%; } col.g { width: 15%; }
+  th { text-align: left; font-weight: 400; color: var(--dim); font-size: 12px; padding: 0 8px 3px 0; border-bottom: 1px dashed var(--line); }
+  td { padding: 2px 8px 2px 0; vertical-align: top; }
+  td.k { font-weight: 700; }
+  td.cli { color: var(--c); overflow-wrap: anywhere; }
+  td.gw { color: var(--a); overflow-wrap: anywhere; }
+  td .n { display: block; color: var(--dim); font-size: 12px; font-weight: 400; }
+  .unb { color: var(--r); font-weight: 400; }
+  .run { color: var(--a); }
+  tr.hide { display: none; }
+  mark { background: #f5b31b33; color: inherit; }
+  .keys { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 18px; border-top: 1px solid #1c232c; color: var(--dim); font-size: 13px; }
+  .keys b { color: var(--g); }
+  .keys .right { margin-left: auto; }
+  .empty { padding: 0 18px 18px; color: var(--dim); display: none; }
+</style></head>
+<body>
+<div class="frame">
+  <div class="bar">
+    <span class="brand">HERMES DESKTOP//KEYS</span>
+    <span class="tag">keyboard cheat sheet · with the CLI and gateway equivalents</span>
+    <span class="ctl">
+      <input type="search" id="q" placeholder="filter: model, terminal, /queue…" autofocus>
+      <span class="tabs" id="os"><button data-os="other" class="on">Linux / Win</button><button data-os="mac">macOS</button></span>
+    </span>
+  </div>
+  <div class="legend">columns: <b class="g" style="color:var(--g)">desktop</b> · <b style="color:var(--c)">CLI</b> = <code>hermes</code> in a terminal (TUI noted when it differs) · <b style="color:var(--a)">gateway</b> = Telegram, Discord, Slack… (slash only) · <span class="unb">unbound</span> = ships without a key, bind it with <b style="color:var(--g)" id="panelKey">Ctrl+/</b> · <span class="run">amber key</span> = while a turn is running · most <code>/commands</code> also work in the desktop composer (<code>/model</code> opens the picker but is not listed)</div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">nothing matches</div>
+  <div class="keys">
+    <span><b>Ctrl+/</b> all shortcuts in the app · click a row there to rebind · Settings → Key bindings</span>
+    <span>In a browser tab, chords the browser owns move to <b>Alt</b> (Alt+N, Alt+T, Alt+W, Alt+[ ]) on Linux/Win and <b>⌃⌘</b> on macOS</span>
+    <span class="right">Hermes Agent v1.0.0 · checked against the source · <a style="color:var(--g)" href="https://github.com/AIverflow/agentic-tips">github.com/AIverflow/agentic-tips</a></span>
+  </div>
+</div>
+
+<script>
+// k: desktop combos (canonical: mod = Ctrl or ⌘, ctrl = literal Control). {mac:[], other:[]} when the default differs.
+// run: key acts while a turn is running. cli / gw: equivalent on the other surfaces ('' = none). n: short note.
+const S = [
+ ['START & NAVIGATE', 'g', [
+  {l:'Command palette', k:['mod+k','mod+p'], cli:'Ctrl+P', n:'TUI: Ctrl+P expands a paste instead', gw:'/help'},
+  {l:'Command center', k:['mod+.']},
+  {l:'Settings', k:['mod+,'], cli:'/config', n:'CLI shows config, does not edit'},
+  {l:'All keyboard shortcuts', k:['mod+/'], cli:'/help', gw:'/help'},
+  {l:'Go back / forward', k:{mac:['mod+[','mod+]'], other:['alt+left','alt+right']}},
+  {l:'Toggle light / dark', k:['shift+x'], cli:'/skin', n:'outside a text field'},
+  {l:'Open profiles, skills, messaging, artifacts, scheduled jobs, agents', k:[], cli:'/skills · /cron', n:'CLI: /skills and /cron are CLI only'},
+ ]],
+ ['COMPOSER', 'c', [
+  {l:'Send message', k:['enter'], cli:'Enter', gw:'send a message'},
+  {l:'New line', k:['shift+enter'], cli:'Shift+Enter · Alt+Enter · Ctrl+J'},
+  {l:'Steer the running turn', k:['enter'], run:1, cli:'/steer <text>', gw:'/steer <text>', n:'lands after the next tool call'},
+  {l:'Queue message for after', k:['mod+enter'], run:1, cli:'Tab', gw:'/queue <text>', n:'CLI: Tab while running (modern layout)'},
+  {l:'Send next queued turn', k:['mod+shift+k'], run:1},
+  {l:'Close popover · cancel run', k:['escape'], run:1, cli:'Ctrl+C', gw:'/stop'},
+  {l:'Reference files, folders, URLs', k:['@'], cli:'@'},
+  {l:'Slash command palette', k:['/'], cli:'/', gw:'/'},
+  {l:'Quick help', k:['?'], cli:'/help', gw:'/help'},
+  {l:'Cycle popover / history', k:['up','down'], cli:'↑ ↓'},
+  {l:'Focus composer', k:['/','enter','mod+l'], n:'/ and Enter only when focus is outside a field'},
+  {l:'Model picker', k:['mod+shift+m'], cli:'/model', gw:'/model'},
+  {l:'Voice conversation on / off', k:{mac:['ctrl+b'], other:['mod+alt+v']}, cli:'Ctrl+B', n:'CLI: after /voice on', gw:'/voice'},
+  {l:'Dictation on / off', k:['ctrl+shift+d']},
+  {l:'Reasoning level up / down', k:[], cli:'/reasoning', gw:'/reasoning'},
+  {l:'Side question, no interrupt', k:null, desk:'/btw <q>', cli:'/btw <q>', gw:'/btw <q>'},
+  {l:'Run a prompt in the background', k:null, desk:'/bg <prompt>', cli:'/bg <prompt>', gw:'/bg <prompt>'},
+ ]],
+ ['SESSIONS & PROJECTS', 'b', [
+  {l:'New session', k:['mod+n'], cli:'/new', gw:'/new'},
+  {l:'New session tab', k:['mod+t']},
+  {l:'New window', k:['mod+shift+n']},
+  {l:'Next / previous session', k:['ctrl+tab','ctrl+shift+tab'], n:'also Ctrl+PgDn / Ctrl+PgUp'},
+  {l:'Recent session 1…9', k:{mac:['ctrl+1…9'], other:[]}, n:'Linux/Win: Ctrl+1…9 goes to tabs and profiles'},
+  {l:'Search sessions', k:['mod+shift+f'], cli:'/resume', n:'TUI: Ctrl+X live switcher', gw:'/resume'},
+  {l:'Pin / unpin session', k:[]},
+  {l:'Archive session', k:[]},
+  {l:'Scroll conversation one page', k:['pageup','pagedown'], cli:'PgUp PgDn', n:'CLI: in the Esc Esc transcript browser'},
+  {l:'Open folder as project', k:['mod+o']},
+  {l:'New git worktree', k:['mod+shift+b'], cli:'/worktree new', n:'/worktree is CLI only'},
+  {l:'Branch the session', k:[], cli:'/branch', gw:'/branch', n:'no desktop key'},
+ ]],
+ ['PANES & VIEW', 'v', [
+  {l:'Sessions sidebar', k:['mod+b']},
+  {l:'File browser', k:['mod+j']},
+  {l:'Review pane (git)', k:['mod+g'], cli:'/diff', gw:'/diff', n:'/diff prints the changes'},
+  {l:'Browser', k:['mod+shift+l']},
+  {l:'Status bar', k:['mod+shift+s'], cli:'/statusbar'},
+  {l:'Tab strip', k:['mod+alt+t']},
+  {l:'Swap sidebar sides', k:['mod+\\']},
+  {l:'Switch to tab 1…9', k:['mod+1…9'], n:'over a tab strip, else profile N'},
+  {l:'Close tab', k:['mod+w']},
+  {l:'Reopen closed tab', k:['mod+shift+t']},
+  {l:'Find in page', k:['mod+f'], n:'Ctrl+G / Ctrl+Shift+G step matches while open'},
+  {l:'HUD mode (floating chat)', k:['mod+shift+h']},
+  {l:'Move HUD to pointer', k:['mod+shift+g'], n:'global, while HUD is open'},
+  {l:'Cycle grouping · profile rail · Simple mode', k:[]},
+ ]],
+ ['TERMINAL', 'a', [
+  {l:'Toggle terminal', k:['ctrl+`'], n:'opens one if none exist'},
+  {l:'New terminal', k:['ctrl+shift+`']},
+  {l:'Next / previous terminal', k:['ctrl+shift+down','ctrl+shift+up']},
+  {l:'Close terminal', k:['ctrl+shift+w']},
+  {l:'Copy selection', k:{mac:['mod+c'], other:['mod+shift+c']}, n:'plain Ctrl+C copies too when text is selected'},
+  {l:'Paste', k:{mac:['mod+v'], other:['mod+shift+v']}, cli:'Ctrl+V', n:'CLI: Alt+V pastes an image'},
+  {l:'Send selection to composer', k:['mod+l']},
+ ]],
+ ['PROFILES', 'g', [
+  {l:'Default profile', k:['mod+d'], cli:'hermes', n:'profiles are picked at launch in the CLI'},
+  {l:'Profile 1…9', k:['mod+1…9'], cli:'hermes -p <name>'},
+  {l:'Profile 10…18', k:['mod+alt+1…9']},
+  {l:'Next / previous profile', k:['mod+shift+]','mod+shift+[']},
+  {l:'All-profiles view', k:['mod+shift+0']},
+  {l:'New profile (Profiles page)', k:['mod+n']},
+  {l:'Show active profile', k:[], cli:'/profile', gw:'/profile'},
+ ]],
+ ['CLI ONLY · NO DESKTOP KEY', 'c', [
+  {l:'Rewind: edit an earlier prompt', k:null, cli:'Esc Esc · /rewind', gw:'/undo', n:'gateway /undo backs up N turns'},
+  {l:'Write the prompt in $EDITOR', k:null, cli:'Ctrl+G · Ctrl+X Ctrl+E'},
+  {l:'Stash the draft', k:null, cli:'Ctrl+S'},
+  {l:'Live work monitor (subagents)', k:null, cli:'Ctrl+T · F6', gw:'/agents'},
+  {l:'Expand / fold the work dock', k:null, cli:'Ctrl+R · F7'},
+  {l:'Exit, turn keeps running', k:null, cli:'Ctrl+D'},
+  {l:'Suspend to shell', k:null, cli:'Ctrl+Z'},
+  {l:'Copy last answer', k:null, cli:'/copy'},
+ ]],
+ ['GATEWAY ONLY · SLASH', 'a', [
+  {l:'Approve / deny a command', k:null, gw:'/approve · /deny'},
+  {l:'Set this chat as home', k:null, gw:'/sethome'},
+  {l:'Mute this chat', k:null, gw:'/mute'},
+  {l:'Telegram DM topics', k:null, gw:'/topic'},
+  {l:'Restart the gateway', k:null, gw:'/restart'},
+  {l:'Works everywhere', k:null, cli:'/new /stop /model /queue /steer /btw /bg /goal /compress /usage', gw:'same'},
+ ]],
+];
+
+let OS = /Mac/.test(navigator.platform) ? 'mac' : 'other';
+const NAMES = {enter:'Enter', escape:'Esc', up:'↑', down:'↓', left:'←', right:'→', pageup:'PgUp', pagedown:'PgDn', tab:'Tab'};
+const MAC = {mod:'⌘', ctrl:'⌃', alt:'⌥', shift:'⇧'};
+const PC = {mod:'Ctrl', ctrl:'Ctrl', alt:'Alt', shift:'Shift'};
+function fmt(combo) {
+  const parts = combo.split('+');
+  const key = parts.pop();
+  const k = NAMES[key] || (key.length === 1 ? key.toUpperCase() : key);
+  if (OS === 'mac') return parts.map(p => MAC[p]).join('') + k;
+  return [...parts.map(p => PC[p]), k].join('+');
+}
+function deskCell(r, color) {
+  if (r.k === null) return r.desk ? `<span style="color:${color}">${esc(r.desk)}</span>` : '<span class="n">—</span>';
+  const list = Array.isArray(r.k) ? r.k : r.k[OS];
+  if (!list.length) return Array.isArray(r.k) ? '<span class="unb">unbound</span>' : '<span class="n">—</span>';
+  return `<span style="color:${r.run ? 'var(--a)' : color}">${list.map(fmt).join(' · ')}</span>`;
+}
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function render() {
+  const G = document.getElementById('grid');
+  G.innerHTML = S.map(([title, col, rows], i) => `<div class="p" data-s="${i}"><div class="t" style="color:var(--${col})">${title}</div>
+    <table><colgroup><col class="a"><col class="d"><col class="c"><col class="g"></colgroup><tr><th>action</th><th>desktop</th><th>CLI</th><th>gateway</th></tr>
+    ${rows.map(r => `<tr><td>${esc(r.l)}${r.n ? `<span class="n">${esc(r.n)}</span>` : ''}</td>
+      <td class="k">${deskCell(r, `var(--${col})`)}</td><td class="cli">${esc(r.cli || '')}</td><td class="gw">${esc(r.gw || '')}</td></tr>`).join('')}
+    </table></div>`).join('');
+  document.getElementById('panelKey').textContent = fmt('mod+/');
+  filter();
+}
+function filter() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll('.p').forEach(p => {
+    let any = false;
+    p.querySelectorAll('tr').forEach((tr, i) => {
+      if (i === 0) return;
+      const hit = !q || tr.textContent.toLowerCase().includes(q) || p.querySelector('.t').textContent.toLowerCase().includes(q);
+      tr.classList.toggle('hide', !hit); any ||= hit;
+    });
+    p.classList.toggle('hide', !any); if (any) shown++;
+  });
+  document.getElementById('empty').style.display = shown ? 'none' : 'block';
+}
+document.getElementById('q').addEventListener('input', filter);
+document.querySelectorAll('#os button').forEach(b => {
+  b.classList.toggle('on', b.dataset.os === OS);
+  b.addEventListener('click', () => { OS = b.dataset.os; document.querySelectorAll('#os button').forEach(x => x.classList.toggle('on', x === b)); render(); });
+});
+document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement.id !== 'q') { e.preventDefault(); document.getElementById('q').focus(); } });
+render();
+</script>
+</body></html>
