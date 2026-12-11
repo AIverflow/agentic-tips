@@ -1,6 +1,7 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<!-- Hermes Desktop keyboard cheat sheet, image v6 = v5 + a VOICE block in COMPOSER (dictation = mic → text, mic button,
+<!-- Hermes Desktop keyboard cheat sheet, image v7 = v6 with "composer" renamed MESSAGE BOX, one name per voice feature, Ctrl+1…9 rule stated once.
+     v6 = v5 + a VOICE block in COMPOSER (dictation = mic → text, mic button,
      voice chat, /wake) and a dictation row in SAME ACTION · THREE SURFACES; Shift+Enter dropped to make room.
      v5 = v4 with the bottom row clear of the footer. v4 (1600x1200, also @2x): v3 + CLI ONLY and GATEWAY ONLY panels,
      a longer three-surfaces table, a macOS panel, Shift+X and Ctrl+Shift+G back, obvious keys dropped (Enter send, history, ?).
@@ -58,20 +59,20 @@
         <tr><td class="k g">Ctrl+.</td><td>command center</td></tr>
         <tr><td class="k g">Ctrl+,</td><td>settings</td></tr>
         <tr><td class="k g">Ctrl+/</td><td>all shortcuts</td></tr>
-        <tr><td class="k g">Ctrl+Shift+F</td><td>find a session</td></tr>
+        <tr><td class="k g">Ctrl+Shift+F</td><td>find a past session</td></tr>
         <tr><td class="k g">Shift+X</td><td>light / dark</td></tr>
       </table>
       <div class="cap">jump to any page, session, action</div>
     </div>
 
-    <div class="p s5"><div class="t c">COMPOSER</div>
+    <div class="p s5"><div class="t c">MESSAGE BOX <span class="d" style="font-weight:400">· where you type</span></div>
       <div class="cols">
         <table>
           <tr><td class="k a">Enter</td><td>steer <span class="d">(running)</span></td></tr>
           <tr><td class="k a">Ctrl+Enter</td><td>queue it</td></tr>
           <tr><td class="k a">Ctrl+Shift+K</td><td>send next queued</td></tr>
           <tr><td class="k a">Esc</td><td>cancel run</td></tr>
-          <tr><td class="k c">Ctrl+L</td><td>focus composer</td></tr>
+          <tr><td class="k c">Ctrl+L</td><td>cursor to the box</td></tr>
         </table>
         <table>
           <tr><td class="k c">@</td><td>attach files, URLs</td></tr>
@@ -79,13 +80,13 @@
           <tr><td class="k v">Ctrl+Shift+M</td><td>model picker</td></tr>
         </table>
       </div>
-      <div class="vt">VOICE · MIC</div>
+      <div class="vt">VOICE</div>
       <table>
-        <tr><td class="k v">Ctrl+Shift+D</td><td>dictation <span class="d">· mic → text · start/stop</span></td></tr>
-        <tr><td class="k v">Ctrl+Alt+V</td><td>voice chat <span class="d">· hands-free, talk to Hermes</span></td></tr>
+        <tr><td class="k v">Ctrl+Shift+D</td><td>dictation <span class="d">· mic → text, start/stop</span></td></tr>
+        <tr><td class="k v">Ctrl+Alt+V</td><td>voice chat <span class="d">· hands-free, it answers aloud</span></td></tr>
         <tr><td class="k v">/wake</td><td>wake word <span class="d">· on / off / status</span></td></tr>
       </table>
-      <div class="cap"><span class="a">amber</span> = turn running · the <span class="v">mic button</span> = dictation</div>
+      <div class="cap"><span class="a">amber</span> = turn running · <span class="v">mic button</span> = dictation</div>
     </div>
 
     <div class="p s4"><div class="t b">SESSIONS &amp; TABS</div>
@@ -94,7 +95,7 @@
         <tr><td class="k b">Ctrl+T</td><td>new session tab</td></tr>
         <tr><td class="k b">Ctrl+Shift+N</td><td>new window</td></tr>
         <tr><td class="k b">Ctrl+Tab</td><td>next <span class="d">· +Shift prev</span></td></tr>
-        <tr><td class="k b">Ctrl+1…9</td><td>tab N <span class="d">(on a tab strip)</span></td></tr>
+        <tr><td class="k b">Ctrl+1…9</td><td>tab N <span class="d">· no tab strip: profile N</span></td></tr>
         <tr><td class="k b">Ctrl+W</td><td>close tab <span class="d">· +Shift reopen</span></td></tr>
         <tr><td class="k b">Ctrl+O</td><td>open folder as project</td></tr>
       </table>
@@ -130,13 +131,13 @@
         <tr><td class="k a">Ctrl+Shift+W</td><td>close it</td></tr>
         <tr><td class="k a">Ctrl+Shift+C V</td><td>copy / paste</td></tr>
       </table>
-      <div class="cap">Ctrl+L sends the selection to the composer</div>
+      <div class="cap">Ctrl+L sends selected text to the message box</div>
     </div>
 
     <div class="p s4"><div class="t g">PROFILES</div>
       <table>
         <tr><td class="k g">Ctrl+D</td><td>default profile</td></tr>
-        <tr><td class="k g">Ctrl+1…9</td><td>profile N <span class="d">(no tab strip)</span></td></tr>
+        <tr><td class="k g">Ctrl+1…9</td><td>profile N <span class="d">· tab strip: tab N</span></td></tr>
         <tr><td class="k g">Ctrl+Alt+1…9</td><td>profiles 10 to 18</td></tr>
         <tr><td class="k g">Ctrl+Shift+] [</td><td>next / previous</td></tr>
         <tr><td class="k g">Ctrl+Shift+0</td><td>all-profiles view</td></tr>
@@ -156,7 +157,7 @@
         <tr><td>run in the background</td><td class="g">/bg &lt;prompt&gt;</td><td class="c">/bg &lt;prompt&gt;</td><td class="a">/bg &lt;prompt&gt;</td></tr>
         <tr><td>switch model</td><td class="g">Ctrl+Shift+M</td><td class="c">/model</td><td class="a">/model</td></tr>
         <tr><td>reasoning effort</td><td class="g">/reasoning</td><td class="c">/reasoning</td><td class="a">/reasoning</td></tr>
-        <tr><td>voice</td><td class="g">Ctrl+Alt+V</td><td class="c">Ctrl+B <span class="d">(/voice on)</span></td><td class="a">/voice</td></tr>
+        <tr><td>voice chat</td><td class="g">Ctrl+Alt+V</td><td class="c">Ctrl+B <span class="d">(/voice on)</span></td><td class="a">/voice</td></tr>
         <tr><td>dictation · mic → text</td><td class="g">Ctrl+Shift+D</td><td class="d">—</td><td class="d">—</td></tr>
         <tr><td>find a past session</td><td class="g">Ctrl+Shift+F</td><td class="c">/resume</td><td class="a">/resume</td></tr>
         <tr><td>branch the session</td><td class="g">/branch</td><td class="c">/branch</td><td class="a">/branch</td></tr>
@@ -164,7 +165,7 @@
         <tr><td>see git changes</td><td class="g">Ctrl+G</td><td class="c">/diff</td><td class="a">/diff</td></tr>
         <tr><td>pick a profile</td><td class="g">Ctrl+1…9</td><td class="c">hermes -p &lt;name&gt;</td><td class="d">/profile <span class="d">(shows it)</span></td></tr>
       </table>
-      <div class="cap">desktop /commands: type them in the composer</div>
+      <div class="cap">desktop /commands: type them in the message box</div>
     </div>
 
     <div class="p s4"><div class="t c">CLI ONLY</div>
@@ -198,7 +199,7 @@
     <div class="p s4"><div class="t r">UNBOUND · BIND THEM</div>
       <table>
         <tr><td class="r">·</td><td>pin / archive session</td></tr>
-        <tr><td class="r">·</td><td>reasoning level up / down</td></tr>
+        <tr><td class="r">·</td><td>reasoning effort up / down</td></tr>
         <tr><td class="r">·</td><td>open skills, cron, artifacts</td></tr>
         <tr><td class="r">·</td><td>simple mode, profile rail</td></tr>
       </table>
@@ -211,7 +212,7 @@
       </table>
       <table>
         <tr><td class="d">still Control</td><td><b class="g">⌃Tab</b> <b class="g">⌃`</b> + terminal keys</td></tr>
-        <tr><td class="d">voice</td><td><b class="g">⌃B</b> · dictation <b class="g">⌃⇧D</b></td></tr>
+        <tr><td class="d">voice</td><td>chat <b class="g">⌃B</b> · dictation <b class="g">⌃⇧D</b></td></tr>
         <tr><td class="d">mac only</td><td><b class="g">⌃1…9</b> recent session</td></tr>
         <tr><td class="d">back / fwd</td><td><b class="g">⌘[</b> <b class="g">⌘]</b></td></tr>
       </table>

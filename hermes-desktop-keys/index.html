@@ -21,7 +21,7 @@
   .tabs { display: flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
   .tabs button { background: none; border: 0; color: var(--dim); font: inherit; font-size: 14px; padding: 4px 10px; cursor: pointer; }
   .tabs button.on { background: var(--g); color: var(--bg); font-weight: 700; }
-  .legend { padding: 8px 18px 0; color: var(--dim); font-size: 13px; }
+  .legend { padding: 8px 18px 0 36px; color: var(--dim); font-size: 13px; }
   .legend b { font-weight: 400; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(640px, 1fr)); gap: 26px 14px; padding: 26px 14px 18px; }
   .p { position: relative; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); padding: 16px 12px 10px; }
@@ -54,7 +54,11 @@
       <span class="tabs" id="os"><button data-os="other" class="on">Linux / Win</button><button data-os="mac">macOS</button></span>
     </span>
   </div>
-  <div class="legend">columns: <b class="g" style="color:var(--g)">desktop</b> · <b style="color:var(--c)">CLI</b> = <code>hermes</code> in a terminal (TUI noted when it differs) · <b style="color:var(--a)">gateway</b> = Telegram, Discord, Slack… (slash only) · <span class="unb">unbound</span> = ships without a key, bind it with <b style="color:var(--g)" id="panelKey">Ctrl+/</b> · <span class="run">amber key</span> = while a turn is running · most <code>/commands</code> also work in the desktop composer (<code>/model</code> opens the picker but is not listed)</div>
+  <ul class="legend">
+    <li><b style="color:var(--g)">desktop</b> = the Hermes app · <b style="color:var(--c)">CLI</b> = <code>hermes</code> in a terminal (TUI noted when it differs) · <b style="color:var(--a)">gateway</b> = Telegram, Discord, Slack… (slash commands only)</li>
+    <li><span class="run">amber key</span> = acts while a turn is running · <span class="unb">unbound</span> = no key by default, bind one with <b style="color:var(--g)" id="panelKey">Ctrl+/</b></li>
+    <li>message box = the text field at the bottom where you type · most <code>/commands</code> work there too</li>
+  </ul>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty">nothing matches</div>
   <div class="keys">
@@ -74,10 +78,10 @@ const S = [
   {l:'Settings', k:['mod+,'], cli:'/config', n:'CLI shows config, does not edit'},
   {l:'All keyboard shortcuts', k:['mod+/'], cli:'/help', gw:'/help'},
   {l:'Go back / forward', k:{mac:['mod+[','mod+]'], other:['alt+left','alt+right']}},
-  {l:'Toggle light / dark', k:['shift+x'], cli:'/skin', n:'outside a text field'},
+  {l:'Toggle light / dark', k:['shift+x'], n:'outside a text field'},
   {l:'Open profiles, skills, messaging, artifacts, scheduled jobs, agents', k:[], cli:'/skills · /cron', n:'CLI: /skills and /cron are CLI only'},
  ]],
- ['COMPOSER', 'c', [
+ ['MESSAGE BOX · where you type', 'c', [
   {l:'Send message', k:['enter'], cli:'Enter', gw:'send a message'},
   {l:'New line', k:['shift+enter'], cli:'Shift+Enter · Alt+Enter · Ctrl+J'},
   {l:'Steer the running turn', k:['enter'], run:1, cli:'/steer <text>', gw:'/steer <text>', n:'lands after the next tool call'},
@@ -88,12 +92,12 @@ const S = [
   {l:'Slash command palette', k:['/'], cli:'/', gw:'/'},
   {l:'Quick help', k:['?'], cli:'/help', gw:'/help'},
   {l:'Cycle popover / history', k:['up','down'], cli:'↑ ↓'},
-  {l:'Focus composer', k:['/','enter','mod+l'], n:'/ and Enter only when focus is outside a field'},
+  {l:'Put the cursor in the message box', k:['/','enter','mod+l'], n:'/ and Enter only outside a field · Ctrl+L with terminal text selected sends that text instead'},
   {l:'Model picker', k:['mod+shift+m'], cli:'/model', gw:'/model'},
-  {l:'Voice conversation on / off', k:{mac:['ctrl+b'], other:['mod+alt+v']}, cli:'Ctrl+B', n:'CLI: after /voice on', gw:'/voice'},
-  {l:'Voice dictation · microphone → text (start / stop)', k:['ctrl+shift+d'], n:'same action as clicking the mic button in the composer'},
-  {l:'Wake word listener on / off', k:null, desk:'/wake', n:'"Hey Hermes", desktop composer command'},
-  {l:'Reasoning level up / down', k:[], cli:'/reasoning', gw:'/reasoning'},
+  {l:'Voice chat on / off (hands-free)', k:{mac:['ctrl+b'], other:['mod+alt+v']}, cli:'Ctrl+B', n:'talk to Hermes, it answers aloud · CLI: after /voice on', gw:'/voice'},
+  {l:'Dictation (mic → text) start / stop', k:['ctrl+shift+d'], n:'same as the mic button in the message box'},
+  {l:'Wake word listener on / off', k:null, desk:'/wake', n:'"Hey Hermes", type it in the message box'},
+  {l:'Reasoning effort up / down', k:[], cli:'/reasoning', gw:'/reasoning'},
   {l:'Side question, no interrupt', k:null, desk:'/btw <q>', cli:'/btw <q>', gw:'/btw <q>'},
   {l:'Run a prompt in the background', k:null, desk:'/bg <prompt>', cli:'/bg <prompt>', gw:'/bg <prompt>'},
  ]],
@@ -102,8 +106,8 @@ const S = [
   {l:'New session tab', k:['mod+t']},
   {l:'New window', k:['mod+shift+n']},
   {l:'Next / previous session', k:['ctrl+tab','ctrl+shift+tab'], n:'also Ctrl+PgDn / Ctrl+PgUp'},
-  {l:'Recent session 1…9', k:{mac:['ctrl+1…9'], other:[]}, n:'Linux/Win: Ctrl+1…9 goes to tabs and profiles'},
-  {l:'Search sessions', k:['mod+shift+f'], cli:'/resume', n:'TUI: Ctrl+X live switcher', gw:'/resume'},
+  {l:'Recent session 1…9 (macOS only)', k:{mac:['ctrl+1…9'], other:[]}, n:'Linux/Win: see Ctrl+1…9 in PANES'},
+  {l:'Find a past session', k:['mod+shift+f'], cli:'/resume', n:'TUI: Ctrl+X live switcher', gw:'/resume'},
   {l:'Pin / unpin session', k:[]},
   {l:'Archive session', k:[]},
   {l:'Scroll conversation one page', k:['pageup','pagedown'], cli:'PgUp PgDn', n:'CLI: in the Esc Esc transcript browser'},
@@ -119,7 +123,7 @@ const S = [
   {l:'Status bar', k:['mod+shift+s'], cli:'/statusbar'},
   {l:'Tab strip', k:['mod+alt+t']},
   {l:'Swap sidebar sides', k:['mod+\\']},
-  {l:'Switch to tab 1…9', k:['mod+1…9'], n:'over a tab strip, else profile N'},
+  {l:'Tab N, or profile N', k:['mod+1…9'], n:'tab N when a tab strip is shown, otherwise profile N'},
   {l:'Close tab', k:['mod+w']},
   {l:'Reopen closed tab', k:['mod+shift+t']},
   {l:'Find in page', k:['mod+f'], n:'Ctrl+G / Ctrl+Shift+G step matches while open'},
@@ -134,15 +138,15 @@ const S = [
   {l:'Close terminal', k:['ctrl+shift+w']},
   {l:'Copy selection', k:{mac:['mod+c'], other:['mod+shift+c']}, n:'plain Ctrl+C copies too when text is selected'},
   {l:'Paste', k:{mac:['mod+v'], other:['mod+shift+v']}, cli:'Ctrl+V', n:'CLI: Alt+V pastes an image'},
-  {l:'Send selection to composer', k:['mod+l']},
+  {l:'Send selected text to the message box', k:['mod+l'], n:'only when text is selected in the terminal'},
  ]],
  ['PROFILES', 'g', [
   {l:'Default profile', k:['mod+d'], cli:'hermes', n:'profiles are picked at launch in the CLI'},
-  {l:'Profile 1…9', k:['mod+1…9'], cli:'hermes -p <name>'},
+  {l:'Profile 1…9', k:['mod+1…9'], cli:'hermes -p <name>', n:'only when no tab strip is shown, else tab N'},
   {l:'Profile 10…18', k:['mod+alt+1…9']},
   {l:'Next / previous profile', k:['mod+shift+]','mod+shift+[']},
   {l:'All-profiles view', k:['mod+shift+0']},
-  {l:'New profile (Profiles page)', k:['mod+n']},
+  {l:'New profile', k:['mod+n'], n:'only on the Profiles page, elsewhere = new session'},
   {l:'Show active profile', k:[], cli:'/profile', gw:'/profile'},
  ]],
  ['CLI ONLY · NO DESKTOP KEY', 'c', [
