@@ -1,6 +1,8 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<!-- Hermes Desktop keyboard cheat sheet, image v5 = v4 with the bottom row clear of the footer. v4 (1600x1200, also @2x): v3 + CLI ONLY and GATEWAY ONLY panels,
+<!-- Hermes Desktop keyboard cheat sheet, image v6 = v5 + a VOICE block in COMPOSER (dictation = mic → text, mic button,
+     voice chat, /wake) and a dictation row in SAME ACTION · THREE SURFACES; Shift+Enter dropped to make room.
+     v5 = v4 with the bottom row clear of the footer. v4 (1600x1200, also @2x): v3 + CLI ONLY and GATEWAY ONLY panels,
      a longer three-surfaces table, a macOS panel, Shift+X and Ctrl+Shift+G back, obvious keys dropped (Enter send, history, ?).
      Desktop chords: hermes-agent apps/desktop/src/lib/keybinds/actions.ts (v1.0.0, 2e0157dd93), labels src/i18n/en.ts.
      Desktop slash surfaces: apps/desktop/src/lib/desktop-slash-commands.ts. CLI keys: website/docs/user-guide/cli.md + tui.md.
@@ -16,7 +18,8 @@
   .bar .right { margin-left: auto; color: #7d8590; }
   .bar .right b { color: #3ee6a0; }
   .grid { position: absolute; top: 62px; left: 14px; right: 14px; bottom: 44px; display: grid; gap: 22px 12px;
-          grid-template-columns: repeat(12, 1fr); grid-template-rows: 250px 196px 1fr 158px; }
+          grid-template-columns: repeat(12, 1fr); grid-template-rows: 268px 178px 1fr 158px; }
+  .vt { margin: 9px 0 1px; padding-top: 7px; border-top: 1px dashed #2a323c; font-size: 14px; letter-spacing: .5px; color: #b48cff; font-weight: 700; }
   .p { position: relative; border: 1px solid #2a323c; border-radius: 6px; background: #0f141b; padding: 16px 14px 28px; font-size: 15.5px; }
   .p > .t { position: absolute; top: -12px; left: 12px; background: #0d1117; padding: 0 7px; font-size: 16px; font-weight: 700; letter-spacing: .5px; }
   .p > .cap { position: absolute; left: 14px; right: 14px; bottom: 7px; color: #7d8590; font-size: 13.5px; white-space: nowrap; }
@@ -32,7 +35,7 @@
   .pix { display: grid; gap: 2px; }
   .pix i { width: 8px; height: 8px; }
   .bignum .l { font-size: 16px; line-height: 1.3; }
-  .eq td { line-height: 1.38; padding-right: 30px; }
+  .eq td { line-height: 1.3; padding-right: 30px; }
   .eq th { text-align: left; font-weight: 400; color: #7d8590; font-size: 14px; padding: 0 30px 3px 0; border-bottom: 1px dashed #2a323c; }
   .eq tr:nth-child(2) td { padding-top: 4px; }
   .keys { position: absolute; left: 18px; right: 18px; bottom: 11px; display: flex; font-size: 16px; color: #7d8590; }
@@ -64,7 +67,6 @@
     <div class="p s5"><div class="t c">COMPOSER</div>
       <div class="cols">
         <table>
-          <tr><td class="k c">Shift+Enter</td><td>new line</td></tr>
           <tr><td class="k a">Enter</td><td>steer <span class="d">(running)</span></td></tr>
           <tr><td class="k a">Ctrl+Enter</td><td>queue it</td></tr>
           <tr><td class="k a">Ctrl+Shift+K</td><td>send next queued</td></tr>
@@ -75,11 +77,15 @@
           <tr><td class="k c">@</td><td>attach files, URLs</td></tr>
           <tr><td class="k c">/</td><td>slash commands</td></tr>
           <tr><td class="k v">Ctrl+Shift+M</td><td>model picker</td></tr>
-          <tr><td class="k v">Ctrl+Alt+V</td><td>voice chat</td></tr>
-          <tr><td class="k v">Ctrl+Shift+D</td><td>dictation</td></tr>
         </table>
       </div>
-      <div class="cap"><span class="a">amber</span> = while a turn runs · most /commands work here too</div>
+      <div class="vt">VOICE · MIC</div>
+      <table>
+        <tr><td class="k v">Ctrl+Shift+D</td><td>dictation <span class="d">· mic → text · start/stop</span></td></tr>
+        <tr><td class="k v">Ctrl+Alt+V</td><td>voice chat <span class="d">· hands-free, talk to Hermes</span></td></tr>
+        <tr><td class="k v">/wake</td><td>wake word <span class="d">· on / off / status</span></td></tr>
+      </table>
+      <div class="cap"><span class="a">amber</span> = turn running · the <span class="v">mic button</span> = dictation</div>
     </div>
 
     <div class="p s4"><div class="t b">SESSIONS &amp; TABS</div>
@@ -151,6 +157,7 @@
         <tr><td>switch model</td><td class="g">Ctrl+Shift+M</td><td class="c">/model</td><td class="a">/model</td></tr>
         <tr><td>reasoning effort</td><td class="g">/reasoning</td><td class="c">/reasoning</td><td class="a">/reasoning</td></tr>
         <tr><td>voice</td><td class="g">Ctrl+Alt+V</td><td class="c">Ctrl+B <span class="d">(/voice on)</span></td><td class="a">/voice</td></tr>
+        <tr><td>dictation · mic → text</td><td class="g">Ctrl+Shift+D</td><td class="d">—</td><td class="d">—</td></tr>
         <tr><td>find a past session</td><td class="g">Ctrl+Shift+F</td><td class="c">/resume</td><td class="a">/resume</td></tr>
         <tr><td>branch the session</td><td class="g">/branch</td><td class="c">/branch</td><td class="a">/branch</td></tr>
         <tr><td>undo the last turn</td><td class="g">/undo</td><td class="c">Esc Esc · /undo</td><td class="a">/undo</td></tr>
